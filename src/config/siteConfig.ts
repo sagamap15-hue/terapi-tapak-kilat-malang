@@ -25,10 +25,15 @@ export const SITE_INFO = {
   whatsappDisplay: '0821 3210 6561',
   pesanWaUmum:
     'Halo Terapi Tapak Kilat Malang, saya ingin mendapatkan informasi layanan dan pendaftaran.',
-  // Profil TikTok resmi
+  // Media sosial resmi
   tiktokHandle: '@tapakkilatmalang',
   tiktokUrl:
     'https://www.tiktok.com/@tapakkilatmalang?_r=1&_t=ZS-9CPQhcZ7CSO',
+  youtubeHandle: '@tapakkilatmalang',
+  youtubeUrl: 'https://youtube.com/@tapakkilatmalang?si=Ef76UTWHPZ4UanHK',
+  facebookLabel: 'Facebook',
+  facebookUrl:
+    'https://www.facebook.com/share/1MPRZvS7nX/?mibextid=wwXIfr',
   alamat:
     'Jl. Mayjend Sungkono Gg. 7 No. 14, Kelurahan Buring, Kecamatan Kedungkandang, Kota Malang, Jawa Timur.',
   googleMapsUrl:
@@ -80,26 +85,14 @@ export interface LayananItem {
 export const LAYANAN_LIST: LayananItem[] = [
   {
     id: 'jasa-terapi',
-    nama: 'Jasa Terapi',
+    nama: 'Terapi Fisik',
     harga: 100000,
     deskripsi:
-      'Layanan terapi terarah sesuai kondisi dan kenyamanan pasien.',
+      'Layanan terapi fisik terarah sesuai kondisi dan kenyamanan pasien.',
     icon: 'terapi',
     kategori: 'Layanan Utama',
     gambar: '/assets/images/jasa-terapi.jpg',
     gambarClass: 'object-center',
-  },
-  {
-    id: 'bekam',
-    nama: 'Bekam',
-    harga: 100000,
-    deskripsi:
-      'Pelayanan bekam dengan perhatian penuh pada kebersihan dan kenyamanan.',
-    icon: 'bekam',
-    kategori: 'Layanan Utama',
-    gambar: '/assets/aistudio/bbaeb99c-780a-4831-b754-cb42b7d81e68_4bf71996.jpeg',
-    // Fokus ke area punggung dan kop bekam agar tepi blur tidak dominan
-    gambarClass: 'object-[50%_47%] scale-[1.22]',
   },
   {
     id: 'fisioterapi',
@@ -114,11 +107,23 @@ export const LAYANAN_LIST: LayananItem[] = [
     gambarClass: 'object-[50%_38%]',
   },
   {
+    id: 'bekam',
+    nama: 'Bekam',
+    harga: 100000,
+    deskripsi:
+      'Pelayanan bekam dengan perhatian penuh pada kebersihan dan kenyamanan.',
+    icon: 'bekam',
+    kategori: 'Layanan Utama',
+    gambar: '/assets/aistudio/bbaeb99c-780a-4831-b754-cb42b7d81e68_4bf71996.jpeg',
+    // Fokus ke area punggung dan kop bekam agar tepi blur tidak dominan
+    gambarClass: 'object-[50%_47%] scale-[1.22]',
+  },
+  {
     id: 'paket-terapi-bekam',
-    nama: 'Terapi + Bekam (paket)',
+    nama: 'Pijat & Bekam',
     harga: 175000,
     deskripsi:
-      'Paket gabungan Jasa Terapi dan Bekam dalam satu kunjungan.',
+      'Paket gabungan pijat/terapi dan bekam dalam satu kunjungan.',
     icon: 'paket',
     kategori: 'Paket Pilihan',
     gambar: '/assets/images/paket-terapi-bekam.jpg',

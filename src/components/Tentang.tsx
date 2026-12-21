@@ -4,12 +4,7 @@ import {Reveal} from './Reveal';
 
 const PILAR_LAYANAN = [
   {
-    judul: 'Bekam',
-    keterangan: 'Diperhatikan dengan standar kenyamanan dan ketenangan.',
-    icon: ShieldCheck,
-  },
-  {
-    judul: 'Terapi',
+    judul: 'Terapi Fisik',
     keterangan: 'Disesuaikan dengan kondisi serta kebutuhan tiap individu.',
     icon: HeartHandshake,
   },
@@ -17,6 +12,11 @@ const PILAR_LAYANAN = [
     judul: 'Fisioterapi',
     keterangan: 'Didampingi dengan komunikasi yang baik dan pelayanan ramah.',
     icon: MessageSquareHeart,
+  },
+  {
+    judul: 'Bekam',
+    keterangan: 'Diperhatikan dengan standar kenyamanan dan ketenangan.',
+    icon: ShieldCheck,
   },
 ];
 

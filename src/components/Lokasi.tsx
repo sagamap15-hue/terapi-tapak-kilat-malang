@@ -3,10 +3,12 @@ import {ExternalLink, MapPin, MessageCircle} from 'lucide-react';
 import {FOTO_TEMPAT_URL, SITE_INFO} from '../config/siteConfig';
 import {buildGeneralWhatsAppUrl} from '../utils/format';
 import {Reveal} from './Reveal';
+import {FacebookIcon, YouTubeIcon} from './SocialIcons';
 import {TikTokIcon} from './TikTokIcon';
 
 /**
- * Bagian Lokasi Praktik (dilengkapi foto tempat asli) dan Hubungi Kami.
+ * Bagian Lokasi Praktik (dilengkapi foto tempat asli) dan Hubungi Kami
+ * beserta tautan otomatis klik ke WhatsApp, TikTok, YouTube, dan Facebook.
  */
 export function Lokasi() {
   const [photoError, setPhotoError] = useState(false);
@@ -105,24 +107,55 @@ export function Lokasi() {
                   </p>
                 </div>
 
+                {/* Daftar Media Sosial Resmi */}
                 <div className="mt-5 border-t border-line pt-5">
                   <p className="text-xs font-semibold text-gold-light">
-                    TikTok Resmi
+                    Media Sosial Resmi
                   </p>
-                  <a
-                    href={SITE_INFO.tiktokUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1.5 inline-flex items-center gap-2 text-base font-bold text-white transition-colors hover:text-gold-light"
-                  >
-                    <TikTokIcon className="h-4 w-4 text-gold-light" />
-                    <span>{SITE_INFO.tiktokHandle}</span>
-                    <ExternalLink className="h-3.5 w-3.5 opacity-75" />
-                  </a>
+                  <div className="mt-3 grid grid-cols-1 gap-2">
+                    <a
+                      href={SITE_INFO.tiktokUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-10 items-center justify-between gap-2 rounded-xl border border-line bg-surface/65 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:border-gold/60 hover:bg-surface-elevated"
+                    >
+                      <span className="inline-flex items-center gap-2.5">
+                        <TikTokIcon className="h-4 w-4 text-gold-light" />
+                        <span>TikTok {SITE_INFO.tiktokHandle}</span>
+                      </span>
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-parchment-subtle" />
+                    </a>
+
+                    <a
+                      href={SITE_INFO.youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-10 items-center justify-between gap-2 rounded-xl border border-line bg-surface/65 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:border-gold/60 hover:bg-surface-elevated"
+                    >
+                      <span className="inline-flex items-center gap-2.5">
+                        <YouTubeIcon className="h-4 w-4 text-gold-light" />
+                        <span>YouTube {SITE_INFO.youtubeHandle}</span>
+                      </span>
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-parchment-subtle" />
+                    </a>
+
+                    <a
+                      href={SITE_INFO.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-10 items-center justify-between gap-2 rounded-xl border border-line bg-surface/65 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:border-gold/60 hover:bg-surface-elevated"
+                    >
+                      <span className="inline-flex items-center gap-2.5">
+                        <FacebookIcon className="h-4 w-4 text-gold-light" />
+                        <span>Facebook {SITE_INFO.namaSingkat}</span>
+                      </span>
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-parchment-subtle" />
+                    </a>
+                  </div>
                 </div>
               </div>
 
-              <div className="relative mt-8 space-y-3">
+              <div className="relative mt-7">
                 <a
                   href={waUrl}
                   target="_blank"
@@ -131,16 +164,6 @@ export function Lokasi() {
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" />
                   <span>Chat WhatsApp Sekarang</span>
-                </a>
-
-                <a
-                  href={SITE_INFO.tiktokUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-gold/45 bg-surface/70 px-6 py-2.5 text-sm font-bold text-parchment transition-colors duration-150 hover:border-gold-light hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
-                >
-                  <TikTokIcon className="h-4 w-4 shrink-0 text-gold-light" />
-                  <span>Kunjungi Profil TikTok</span>
                 </a>
               </div>
             </div>

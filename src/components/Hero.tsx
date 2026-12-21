@@ -2,11 +2,12 @@ import {ArrowDown, MessageCircle} from 'lucide-react';
 import {SITE_INFO} from '../config/siteConfig';
 import {buildGeneralWhatsAppUrl} from '../utils/format';
 import {BrandLogo} from './BrandLogo';
+import {FacebookIcon, YouTubeIcon} from './SocialIcons';
 import {TikTokIcon} from './TikTokIcon';
 
 /**
- * Bagian Hero utama bernuansa hijau emerald-obsidian dengan aura hijau-tosca
- * dan emas antik yang serasi dengan logo Terapi Tapak Kilat Malang.
+ * Bagian Hero utama bernuansa hitam obsidian-charcoal dan emas antik
+ * yang selaras dengan logo Terapi Tapak Kilat Malang.
  */
 export function Hero() {
   const waUrl = buildGeneralWhatsAppUrl();
@@ -31,7 +32,7 @@ export function Hero() {
           {/* Kolom Teks & Tombol Aksi */}
           <div className="text-center lg:col-span-7 lg:text-left">
             <p className="text-sm font-semibold tracking-wide text-gold-light">
-              Bekam · Terapi · Fisioterapi — {SITE_INFO.kota}
+              Terapi Fisik • Fisioterapi • Bekam • Pijat &amp; Bekam
             </p>
 
             <h1 className="mt-4 font-serif text-[clamp(2.1rem,5vw,3.6rem)] font-bold leading-[1.12] tracking-tight text-white">
@@ -44,7 +45,7 @@ export function Hero() {
 
             <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-parchment-muted lg:mx-0">
               Layanan terapi yang ramah, tenang, dan disesuaikan dengan kondisi
-              serta kebutuhan setiap individu.
+              serta kebutuhan setiap individu di {SITE_INFO.kota}.
             </p>
 
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
@@ -67,15 +68,34 @@ export function Hero() {
               </a>
             </div>
 
-            <div className="mt-5 flex justify-center lg:justify-start">
+            {/* Tautan otomatis klik ke TikTok, YouTube, dan Facebook */}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 lg:justify-start">
               <a
                 href={SITE_INFO.tiktokUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-parchment-muted transition-colors hover:text-gold-light"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-parchment-muted transition-colors hover:text-gold-light"
               >
-                <TikTokIcon className="h-4 w-4 text-gold-light" />
-                <span>TikTok {SITE_INFO.tiktokHandle}</span>
+                <TikTokIcon className="h-4 w-4 shrink-0 text-gold-light" />
+                <span>TikTok</span>
+              </a>
+              <a
+                href={SITE_INFO.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-parchment-muted transition-colors hover:text-gold-light"
+              >
+                <YouTubeIcon className="h-4 w-4 shrink-0 text-gold-light" />
+                <span>YouTube</span>
+              </a>
+              <a
+                href={SITE_INFO.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-parchment-muted transition-colors hover:text-gold-light"
+              >
+                <FacebookIcon className="h-4 w-4 shrink-0 text-gold-light" />
+                <span>Facebook</span>
               </a>
             </div>
           </div>

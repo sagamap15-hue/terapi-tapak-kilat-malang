@@ -1,9 +1,10 @@
 import {NAV_LINKS, SITE_INFO} from '../config/siteConfig';
 import {BrandLogo} from './BrandLogo';
+import {FacebookIcon, YouTubeIcon} from './SocialIcons';
 import {TikTokIcon} from './TikTokIcon';
 
 /**
- * Footer bernuansa hijau obsidian dengan logo kecil, nama, slogan, TikTok, dan hak cipta.
+ * Footer bernuansa hitam obsidian dengan logo kecil, nama, slogan, media sosial, dan hak cipta.
  */
 export function Footer() {
   return (
@@ -35,19 +36,41 @@ export function Footer() {
                 {link.label}
               </a>
             ))}
-            <a
-              href={SITE_INFO.tiktokUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold text-gold-light transition-colors hover:text-white"
-            >
-              <TikTokIcon className="h-3.5 w-3.5" />
-              <span>{SITE_INFO.tiktokHandle}</span>
-            </a>
           </nav>
         </div>
 
-        <div className="mt-8 border-t border-line pt-6 text-xs text-parchment-subtle sm:flex sm:items-center sm:justify-between">
+        {/* Tautan media sosial resmi */}
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-6 text-sm">
+          <a
+            href={SITE_INFO.tiktokUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-semibold text-gold-light transition-colors hover:text-white"
+          >
+            <TikTokIcon className="h-4 w-4" />
+            <span>TikTok</span>
+          </a>
+          <a
+            href={SITE_INFO.youtubeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-semibold text-gold-light transition-colors hover:text-white"
+          >
+            <YouTubeIcon className="h-4 w-4" />
+            <span>YouTube</span>
+          </a>
+          <a
+            href={SITE_INFO.facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-semibold text-gold-light transition-colors hover:text-white"
+          >
+            <FacebookIcon className="h-4 w-4" />
+            <span>Facebook</span>
+          </a>
+        </div>
+
+        <div className="mt-5 border-t border-line/70 pt-5 text-xs text-parchment-subtle sm:flex sm:items-center sm:justify-between">
           <p>
             &copy; {SITE_INFO.hakCiptaTahun} {SITE_INFO.nama}. Hak cipta
             dilindungi.
