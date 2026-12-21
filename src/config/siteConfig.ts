@@ -10,7 +10,7 @@
 // Untuk mengganti logo atau foto tempat, cukup ubah variabel di bawah.
 // ------------------------------------------------------------------
 export const LOGO_URL =
-  '/assets/aistudio/6d80aea9-4737-49a8-90dc-160a0c9169e4_910c6a1f.jpeg';
+  '/assets/aistudio/cfb42416-19cd-42c3-8cf8-1f5602dd83d5_5934257c.jpeg';
 
 export const FOTO_TEMPAT_URL = '/assets/aistudio/IMG_9945_17cbcf02.jpeg';
 

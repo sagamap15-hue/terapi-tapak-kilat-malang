@@ -33,14 +33,14 @@ export function BrandLogo({size, className = ''}: BrandLogoProps) {
     <div
       className={`relative shrink-0 rounded-full ${config.outer} ${className}`}
     >
-      <div className="h-full w-full overflow-hidden rounded-full bg-teal-obsidian">
+      <div className="h-full w-full overflow-hidden rounded-full bg-[#faf9f5]">
         {!hasError ? (
           <img
             src={LOGO_URL}
             alt={`Logo ${SITE_INFO.nama}`}
             referrerPolicy="no-referrer"
             onError={() => setHasError(true)}
-            className="h-full w-full scale-[1.03] object-cover"
+            className="h-full w-full scale-[1.01] object-cover"
           />
         ) : (
           <div
