@@ -1,0 +1,6 @@
+{
+  "name": "Terapi Tapak Kilat Malang",
+  "description": "Layanan terapi, bekam, dan fisioterapi di Kota Malang. Melayani, Mengutamakan Kenyamanan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

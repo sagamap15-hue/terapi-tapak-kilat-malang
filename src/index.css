@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/* Palet warna Obsidian Charcoal & Emas Antik yang selaras langsung dengan logo
+ * Terapi Tapak Kilat Malang:
+ * - Hitam obsidian & charcoal hangat dari cakram dalam logo (kanvas utama)
+ * - Emas metalik antik dari bingkai cincin logo (aksen utama & tombol aksi)
+ * - Krem/parchment hangat dari cincin teks logo (teks agar nyaman dibaca)
+ */
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+
+  /* Kanvas berlapis obsidian charcoal hangat (bukan putih, bukan hijau) */
+  --color-canvas-deep: #0b0c0f;
+  --color-canvas: #121216;
+  --color-canvas-alt: #17161b;
+  --color-surface: #1f1d23;
+  --color-surface-elevated: #28252d;
+  --color-surface-gold: #261f12;
+
+  /* Garis batas halus bernuansa charcoal & emas antik */
+  --color-line: #322f37;
+  --color-line-strong: #46414c;
+  --color-line-gold: #9a742a;
+
+  /* Aksen biru-indigo gelap hangat (selaras papan praktik & halo atas logo) */
+  --color-teal-primary: #8a6017;
+  --color-teal-hover: #a6741e;
+  --color-teal-soft: #241f18;
+  --color-teal-deep: #0e0e12;
+  --color-teal-obsidian: #070709;
+
+  /* Aksen emas antik metalik selaras bingkai cincin logo */
+  --color-gold: #cfa03e;
+  --color-gold-light: #f0d284;
+  --color-gold-soft: #261f12;
+  --color-gold-dark: #e6bf63;
+
+  /* Teks hangat krem/parchment (kontras tinggi WCAG AA di atas latar gelap) */
+  --color-parchment: #f6f0e4;
+  --color-parchment-muted: #d1c9ba;
+  --color-parchment-subtle: #a69e8f;
+
+  /* Alias kompatibilitas */
+  --color-ivory: #f6f0e4;
+  --color-ink: #f6f0e4;
+  --color-ink-muted: #d1c9ba;
+  --color-ink-subtle: #a69e8f;
+
+  /* Warna penanda libur (merah lembut selaras tema gelap) */
+  --color-libur-bg: #3a1618;
+  --color-libur-border: #8e373d;
+  --color-libur-text: #fca5a5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-parchment);
+    background-color: var(--color-canvas-deep);
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Efek bingkai cincin emas halus untuk logo bulat */
+.logo-ring {
+  background: linear-gradient(145deg, #f3dc98 0%, #cfa03e 45%, #8a6017 100%);
+  padding: 4px;
+}
+
+.logo-ring-lg {
+  background: linear-gradient(145deg, #f5e1a4 0%, #cfa03e 42%, #8a6017 72%, #e6c373 100%);
+  padding: 6px;
+}
+
+/* Scrollbar halus untuk daftar geser ke samping */
+.scrollbar-subtle {
+  scrollbar-width: thin;
+  scrollbar-color: #6b5220 transparent;
+}
+
+.scrollbar-subtle::-webkit-scrollbar {
+  height: 5px;
+}
+
+.scrollbar-subtle::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-subtle::-webkit-scrollbar-thumb {
+  background-color: #6b5220;
+  border-radius: 9999px;
+}
+
+/* Animasi halus untuk backdrop dan drawer keranjang */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-drawer-desktop {
+  animation: slideInRight 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-drawer-mobile {
+  animation: slideInUp 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Respect preferensi kurangi gerakan */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-in,
+  .animate-drawer-desktop,
+  .animate-drawer-mobile {
+    animation: none;
+  }
+}
