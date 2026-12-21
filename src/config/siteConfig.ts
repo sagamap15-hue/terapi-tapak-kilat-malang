@@ -86,7 +86,7 @@ export const LAYANAN_LIST: LayananItem[] = [
       'Layanan terapi terarah sesuai kondisi dan kenyamanan pasien.',
     icon: 'terapi',
     kategori: 'Layanan Utama',
-    gambar: '/src/assets/images/terapi_tangan_tanpa_wajah_1797849707137.jpg',
+    gambar: '/assets/images/jasa-terapi.jpg',
     gambarClass: 'object-center',
   },
   {
@@ -109,7 +109,7 @@ export const LAYANAN_LIST: LayananItem[] = [
       'Pendampingan fisioterapi ramah menyesuaikan kebutuhan gerak tubuh.',
     icon: 'fisioterapi',
     kategori: 'Layanan Utama',
-    gambar: '/src/assets/images/fisioterapi_tangan_bersih_1797849733753.jpg',
+    gambar: '/assets/images/fisioterapi.jpg',
     gambarClass: 'object-center',
   },
   {
@@ -120,7 +120,7 @@ export const LAYANAN_LIST: LayananItem[] = [
       'Paket gabungan Jasa Terapi dan Bekam dalam satu kunjungan.',
     icon: 'paket',
     kategori: 'Paket Pilihan',
-    gambar: '/src/assets/images/paket_terapi_bekam_tanpa_wajah_1797849708370.jpg',
+    gambar: '/assets/images/paket-terapi-bekam.jpg',
     gambarClass: 'object-center',
     hemat: 25000,
   },
