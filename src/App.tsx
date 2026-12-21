@@ -15,6 +15,7 @@ import {
   LAYANAN_LIST,
   type LayananItem,
 } from './config/siteConfig';
+import {useViewerCount} from './hooks/useViewerCount';
 
 type CartQuantities = Record<string, number>;
 
@@ -48,6 +49,7 @@ export default function App() {
     typeof window !== 'undefined' ? loadCartFromStorage() : {}
   );
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const viewerCount = useViewerCount();
 
   // Simpan keranjang ke localStorage setiap ada perubahan
   useEffect(() => {
@@ -121,7 +123,7 @@ export default function App() {
         <Lokasi />
       </main>
 
-      <Footer />
+      <Footer viewerCount={viewerCount} />
 
       <WhatsAppFloat />
 

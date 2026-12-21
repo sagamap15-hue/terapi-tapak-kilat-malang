@@ -1,0 +1,29 @@
+{
+  "entities": {
+    "SiteViews": {
+      "title": "SiteViews",
+      "description": "Menyimpan jumlah total pengunjung (viewers) website Terapi Tapak Kilat Malang secara real-time.",
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "description": "Total jumlah kunjungan halaman website. Dimulai dari 1 dan hanya dapat bertambah +1 setiap kunjungan baru."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu server (request.time) saat jumlah pengunjung terakhir diperbarui."
+        }
+      },
+      "required": ["count", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/stats/{statId}": {
+      "schema": {
+        "$ref": "#/entities/SiteViews"
+      },
+      "description": "Dokumen statistik publik penghitung pengunjung website (statId tetap: 'views')."
+    }
+  }
+}

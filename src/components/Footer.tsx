@@ -1,12 +1,18 @@
+import {Eye} from 'lucide-react';
 import {NAV_LINKS, SITE_INFO} from '../config/siteConfig';
 import {BrandLogo} from './BrandLogo';
 import {FacebookIcon, YouTubeIcon} from './SocialIcons';
 import {TikTokIcon} from './TikTokIcon';
 
+interface FooterProps {
+  viewerCount: number | null;
+}
+
 /**
- * Footer bernuansa hitam obsidian dengan logo kecil, nama, slogan, media sosial, dan hak cipta.
+ * Footer bernuansa hitam obsidian dengan logo kecil, nama, slogan, media sosial,
+ * jumlah pengunjung website, dan hak cipta.
  */
-export function Footer() {
+export function Footer({viewerCount}: FooterProps) {
   return (
     <footer className="border-t border-gold/30 bg-canvas-deep text-parchment">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -70,12 +76,23 @@ export function Footer() {
           </a>
         </div>
 
-        <div className="mt-5 border-t border-line/70 pt-5 text-xs text-parchment-subtle sm:flex sm:items-center sm:justify-between">
+        <div className="mt-5 flex flex-col gap-2 border-t border-line/70 pt-5 text-xs text-parchment-subtle sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {SITE_INFO.hakCiptaTahun} {SITE_INFO.nama}. Hak cipta
             dilindungi.
           </p>
-          <p className="mt-1 sm:mt-0">{SITE_INFO.kota}</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="inline-flex items-center gap-1.5 font-semibold tabular-nums text-gold-light">
+              <Eye className="h-3.5 w-3.5 shrink-0" />
+              <span>
+                {viewerCount !== null
+                  ? new Intl.NumberFormat('id-ID').format(viewerCount)
+                  : '—'}{' '}
+                views
+              </span>
+            </span>
+            <span>{SITE_INFO.kota}</span>
+          </div>
         </div>
       </div>
     </footer>
