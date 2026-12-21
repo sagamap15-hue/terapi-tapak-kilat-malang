@@ -109,8 +109,9 @@ export const LAYANAN_LIST: LayananItem[] = [
       'Pendampingan fisioterapi ramah menyesuaikan kebutuhan gerak tubuh.',
     icon: 'fisioterapi',
     kategori: 'Layanan Utama',
-    gambar: '/assets/images/fisioterapi.jpg',
-    gambarClass: 'object-center',
+    gambar: '/assets/aistudio/a2a61dc5-9479-447b-bf7e-687bd2178f79_18336216.jpeg',
+    // Fokus ke area lampu inframerah dan punggung pasien
+    gambarClass: 'object-[50%_38%]',
   },
   {
     id: 'paket-terapi-bekam',
